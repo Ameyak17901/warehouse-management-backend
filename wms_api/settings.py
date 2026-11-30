@@ -29,6 +29,9 @@ if not SECRET_KEY:
 ALLOWED_HOSTS = _split_csv(
     os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost")
 )
+render_hostname = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
+if render_hostname and render_hostname not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(render_hostname)
 
 INSTALLED_APPS = [
     "django.contrib.admin",
