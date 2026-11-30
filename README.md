@@ -30,7 +30,7 @@ python manage.py runserver 127.0.0.1:8000 --noreload
 | `DJANGO_ALLOWED_HOSTS` | Comma-separated allowed hostnames | `127.0.0.1,localhost` |
 | `CORS_ALLOWED_ORIGINS` | Comma-separated allowed frontend origins | `http://localhost:5173,http://127.0.0.1:5173` |
 | `SQLITE_PATH` | Path to SQLite database file (for local evaluation) | `./db.sqlite3` |
-| `DATABASE_URL` | PostgreSQL connection URL (for hosted deployment) | Unset |
+| `DATABASE_URL` | PostgreSQL connection URL (for hosted deployment). For Supabase, use the IPv4 **Session Pooler** URL (`aws-0-<region>.pooler.supabase.com:5432`) rather than the IPv6-only direct `db.<ref>.supabase.co` host. | Unset |
 | `EVAL_ADMIN_USERNAME` / `EVAL_ADMIN_PASSWORD` | Demo Admin credentials for `seed_demo` | `demo_admin` |
 | `EVAL_AUDITOR_USERNAME` / `EVAL_AUDITOR_PASSWORD` | Demo Auditor credentials for `seed_demo` | `demo_auditor` |
 | `EVAL_TECHNICIAN_USERNAME` / `EVAL_TECHNICIAN_PASSWORD` | Demo Technician credentials for `seed_demo` | `demo_technician` |
