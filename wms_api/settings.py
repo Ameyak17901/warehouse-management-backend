@@ -5,6 +5,7 @@ Django settings for wms_api project.
 import os
 from pathlib import Path
 
+import dj_database_url
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -90,7 +91,7 @@ if sqlite_path:
     }
 elif database_url:
     DATABASES = {
-        "default": database_url.parse(
+        "default": dj_database_url.parse(
             database_url,
             conn_max_age=600,
             ssl_require=not DEBUG,
