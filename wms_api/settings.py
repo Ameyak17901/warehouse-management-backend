@@ -90,7 +90,7 @@ if sqlite_path:
     }
 elif database_url:
     DATABASES = {
-        "default": dj_database_url.parse(
+        "default": database_url.parse(
             database_url,
             conn_max_age=600,
             ssl_require=not DEBUG,
